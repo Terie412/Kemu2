@@ -1,0 +1,7 @@
+/.godot/
+/export_credentials.cfg
+/temp/*
+!/temp/.gdignore
+.DS_Store
+Thumbs.db
+

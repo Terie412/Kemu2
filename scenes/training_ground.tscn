@@ -1,0 +1,72 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/training.gd" id="1_training"]
+[ext_resource type="Script" path="res://scripts/course.gd" id="2_course"]
+[ext_resource type="PackedScene" path="res://scenes/jetta.tscn" id="3_player"]
+[ext_resource type="Script" path="res://scripts/hud.gd" id="4_hud"]
+[ext_resource type="Script" path="res://scripts/facility.gd" id="5_facility"]
+[ext_resource type="Script" path="res://scripts/free_view_camera.gd" id="6_camera"]
+[ext_resource type="Script" path="res://scripts/driver_preferences.gd" id="7_preferences"]
+[ext_resource type="PackedScene" path="res://scenes/overhead_view.tscn" id="8_overhead"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMaterial"]
+sky_top_color = Color(0.29, 0.54, 0.75, 1)
+sky_horizon_color = Color(0.80, 0.88, 0.91, 1)
+sky_curve = 0.22
+ground_bottom_color = Color(0.40, 0.46, 0.48, 1)
+ground_horizon_color = Color(0.80, 0.88, 0.91, 1)
+sun_angle_max = 14.0
+sun_curve = 0.19
+
+[sub_resource type="Sky" id="Sky"]
+sky_material = SubResource("SkyMaterial")
+
+[sub_resource type="Environment" id="Environment"]
+background_mode = 2
+sky = SubResource("Sky")
+ambient_light_source = 3
+ambient_light_color = Color(0.77, 0.84, 0.94, 1)
+ambient_light_energy = 0.65
+reflected_light_source = 2
+fog_enabled = true
+fog_light_color = Color(0.74, 0.83, 0.88, 1)
+fog_density = 0.0017
+
+[node name="TrainingGround" type="Node3D"]
+script = ExtResource("1_training")
+
+[node name="DriverPreferences" type="Node" parent="."]
+script = ExtResource("7_preferences")
+
+[node name="Daylight" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-46, -112, 0)
+light_color = Color(1, 0.94, 0.83, 1)
+light_energy = 1.14
+shadow_enabled = true
+directional_shadow_max_distance = 130.0
+
+[node name="Course" type="Node3D" parent="." node_paths=PackedStringArray("vehicle_body")]
+script = ExtResource("2_course")
+vehicle_body = NodePath("../PlayerCar/BodyShape")
+
+[node name="Facility" type="Node3D" parent="."]
+script = ExtResource("5_facility")
+
+[node name="PlayerCar" parent="." instance=ExtResource("3_player")]
+position = Vector3(-43, 0, 8.65)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="FreeViewCamera" type="Camera3D" parent="."]
+fov = 65.0
+far = 330.0
+script = ExtResource("6_camera")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+script = ExtResource("4_hud")
+
+[node name="OverheadView" parent="HUD" node_paths=PackedStringArray("target") instance=ExtResource("8_overhead")]
+target = NodePath("../../PlayerCar/BodyShape")
+

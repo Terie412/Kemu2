@@ -1,0 +1,54 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/overhead_view.gd" id="1_follow"]
+
+[sub_resource type="StyleBoxFlat" id="Frame"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.063, 0.118, 0.157, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.322, 0.388, 0.42, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_left = 2
+corner_radius_bottom_right = 2
+
+[node name="OverheadView" type="PanelContainer"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -346.0
+offset_top = 22.0
+offset_right = -22.0
+offset_bottom = 266.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Frame")
+script = ExtResource("1_follow")
+
+[node name="Display" type="SubViewportContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+stretch = true
+
+[node name="View" type="SubViewport" parent="Display"]
+size = Vector2i(320, 240)
+gui_disable_input = true
+handle_input_locally = false
+msaa_3d = 1
+render_target_update_mode = 2
+
+[node name="Camera" type="Camera3D" parent="Display/View"]
+position = Vector3(0, 32, 0)
+rotation_degrees = Vector3(-90, 0, 0)
+cull_mask = 1
+projection = 1
+current = true
+size = 16.0
+near = 0.1
+far = 55.0

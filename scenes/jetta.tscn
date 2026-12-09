@@ -1,0 +1,40 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/rigged_training_car.gd" id="1_car"]
+[ext_resource type="PackedScene" path="res://scenes/jetta_model.gltf" id="2_model"]
+[ext_resource type="Script" path="res://scripts/driver_camera.gd" id="3_driver_camera"]
+
+[sub_resource type="BoxShape3D" id="BodyShape"]
+size = Vector3(1.786, 1.04, 4.698)
+
+[node name="Jetta" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 1
+motion_mode = 1
+script = ExtResource("1_car")
+wheelbase = 2.686
+half_track = 0.7843
+outer_front_turn_diameter = 10.4
+wheel_radius = 0.3163
+tire_half_width = 0.0999
+steering_wheel_axis = Vector3(0, 0.4336, 0.9011)
+right_mirror_eye_offset = Vector3(0.13, -0.08, 0.13)
+
+[node name="BodyShape" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.67, -1.2344)
+shape = SubResource("BodyShape")
+
+[node name="Model" parent="." instance=ExtResource("2_model")]
+
+[node name="DriverSeat" type="Node3D" parent="."]
+position = Vector3(-0.3417, 1.214, -1.275)
+
+[node name="DriverCamera" type="Camera3D" parent="DriverSeat"]
+rotation_degrees = Vector3(-7.0, 0, 0)
+current = true
+keep_aspect = 0
+fov = 46.8
+near = 0.035
+far = 270.0
+script = ExtResource("3_driver_camera")
+
